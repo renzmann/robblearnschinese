@@ -177,7 +177,7 @@ hr {
   display: flex;
   align-items: center;
   gap: var(--space-lg);
-  height: 150px;
+  height: 90px;
 }
 .site-header nav {
   margin-left: auto;
@@ -204,7 +204,7 @@ hr {
    ------------------------------------------------------------------------- */
 .track-wrap {
   flex: 1;
-  padding: 90px 0 50px;
+  padding: 0 0 36px;
 }
 
 .track {
@@ -221,40 +221,11 @@ hr {
 
 .marker {
   position: absolute;
-  top: 0;
-  height: var(--tick, 0px);        /* marker is as tall as its tick */
-  transform: translateX(-50%) translateY(calc(-1 * var(--tick, 0px)));
-  /* shift upward so marker bottom sits flush with track top */
-}
-
-.marker__tick {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1px;
-  height: var(--tick, 0px);
-  background: var(--color-border);
-}
-
-.marker__label {
-  position: absolute;
-  bottom: 100%;                    /* above the marker = above the tick */
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 10px;
-  font-family: var(--font-ui);
-  color: var(--color-muted);
-  text-align: center;
-  padding-bottom: 3px;
 }
 
 /* Below-bar markers */
 .marker--below {
-  height: 0;
   top: 12px;                       /* below the track */
-  transform: translateX(-50%);     /* no upward shift */
 }
 
 .marker__label--below {
