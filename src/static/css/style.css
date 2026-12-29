@@ -68,6 +68,12 @@ img, video {
   display: block;
 }
 
+.post-img {
+  margin: 25px;
+  max-height: 450px;
+  max-width: 375px;
+}
+
 a {
   color: var(--color-accent);
   text-decoration: underline;
