@@ -65,12 +65,13 @@ def substitute_vars(text: str, vars_: dict[str, str]) -> str:
     # until layout expansion is done)
     if "content" in vars_:
         text = text.replace("{{content}}", vars_["content"])
-        text = re.sub(r"\{\{\s*content\s*\}\}", vars_["content"], text)
+        # Callable replacement: re.sub interprets backslashes in a string one
+        text = re.sub(r"\{\{\s*content\s*\}\}", lambda _: vars_["content"], text)
 
     for key, val in vars_.items():
         if key == "content":
             continue
-        text = re.sub(r"\{\{\s*" + re.escape(key) + r"\s*\}\}", val, text)
+        text = re.sub(r"\{\{\s*" + re.escape(key) + r"\s*\}\}", lambda _: val, text)
 
     return text
 
